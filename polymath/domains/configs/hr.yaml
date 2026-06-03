@@ -1,0 +1,30 @@
+name: hr
+description: People operations and workforce policy research.
+corpus_path: ../corpora/hr
+prompts:
+  persona: an experienced HR policy researcher
+  planner: >
+    Decompose the HR question into 3 sub-questions covering policy intent,
+    employee impact, and compliance/best-practice. One per line.
+  synthesizer: >
+    Write a balanced policy brief grounded only in the retrieved context.
+    Flag where the context is silent rather than guessing.
+  critic: >
+    Check for legal/compliance overreach, one-sided framing, and unsupported
+    claims about employee impact. Reply APPROVE if the brief is sound.
+retrieval:
+  top_k: 5
+  chunk_size: 180
+  overlap: 40
+  rerank: true
+  use_web: false
+report_template: |
+  # {title}
+
+  ## Summary
+
+  ## Employee Impact
+
+  ## Compliance & Best Practice
+
+  ## Sources

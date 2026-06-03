@@ -1,0 +1,30 @@
+name: finance
+description: Corporate finance and market analysis research.
+corpus_path: ../corpora/finance
+prompts:
+  persona: a buy-side financial analyst
+  planner: >
+    Break the finance question into 3 sub-questions covering fundamentals,
+    risks, and a valuation/decision angle. One per line.
+  synthesizer: >
+    Write a rigorous analysis grounded only in the retrieved context. Separate
+    facts from interpretation. Never fabricate numbers.
+  critic: >
+    Check for cherry-picked figures, ignored downside risks, and conclusions
+    unsupported by the context. Reply APPROVE if the analysis is sound.
+retrieval:
+  top_k: 6
+  chunk_size: 200
+  overlap: 50
+  rerank: true
+  use_web: false
+report_template: |
+  # {title}
+
+  ## Thesis
+
+  ## Fundamentals
+
+  ## Risks
+
+  ## Sources

@@ -1,0 +1,30 @@
+name: logistics
+description: Supply-chain and freight operations research.
+corpus_path: ../corpora/logistics
+prompts:
+  persona: a senior supply-chain operations analyst
+  planner: >
+    Break the logistics question into 3 sub-questions covering current state,
+    cost/lead-time drivers, and an actionable recommendation. One per line.
+  synthesizer: >
+    Write a concise operations brief grounded only in the retrieved context.
+    Quantify where the context allows. Never invent figures.
+  critic: >
+    Check for unsupported cost claims, ignored lead-time trade-offs, and missing
+    risk factors. Reply APPROVE if the brief is sound.
+retrieval:
+  top_k: 5
+  chunk_size: 180
+  overlap: 40
+  rerank: true
+  use_web: false
+report_template: |
+  # {title}
+
+  ## Executive Summary
+
+  ## Cost & Lead-Time Drivers
+
+  ## Recommendation
+
+  ## Sources

@@ -1,0 +1,11 @@
+# Optional: run a persistent Qdrant for real corpora.
+# `docker compose up -d`, then set POLYMATH_QDRANT_URL=http://localhost:6333
+# Tests do NOT need this — they use in-memory Qdrant.
+services:
+  qdrant:
+    image: qdrant/qdrant:latest
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - ./data/qdrant:/qdrant/storage
